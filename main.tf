@@ -46,5 +46,13 @@ resource "aws_lakeformation_resource_lf_tag" "lakeformation_resource_lf_tags" {
       name          = table_with_columns.value.name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

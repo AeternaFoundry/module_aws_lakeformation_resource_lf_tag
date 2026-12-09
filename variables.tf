@@ -23,6 +23,9 @@ Optional:
             - excluded_column_names (optional)
         - database_name (required)
         - name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -52,6 +55,10 @@ EOT
       database_name = string
       name          = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
